@@ -31,7 +31,7 @@ class AuthenticatedSessionController extends Controller
     
         if (Auth::guard('web')->attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended('/dashboard');
+            return redirect()->intended(route('admin.dashboard'));
         }
     
         return back()->withErrors([

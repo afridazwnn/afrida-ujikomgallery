@@ -3,6 +3,9 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\Admin\StatisticsController as AdminStatisticsController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -18,3 +21,11 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+// Admin routes
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::resource('posts', AdminPostController::class);
+    Route::get('statistics', [AdminStatisticsController::class, 'index'])->name('statistics');
+    Route::get('statistics/export/pdf', [AdminStatisticsController::class, 'exportPdf'])->name('statistics.export.pdf');
+});
