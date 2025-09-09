@@ -3,12 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 class Posts extends Model
 {
     protected $table = 'posts';
     public $timestamps = false;
     protected $fillable = ['judul', 'isi', 'status', 'kategori_id', 'petugas_id', 'created_at'];
+
+    protected $casts = [
+        'created_at' => 'datetime',
+    ];
 
     public function kategori()
     {

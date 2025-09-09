@@ -12,8 +12,15 @@
             <div class="font-bold">Admin Panel</div>
             <nav class="flex items-center gap-6 text-sm">
                 <a href="{{ route('admin.dashboard') }}" class="hover:text-blue-700">Beranda</a>
-                <a href="{{ route('admin.statistics') }}" class="hover:text-blue-700">Statistik Postingan</a>
                 <a href="{{ route('admin.posts.index') }}" class="hover:text-blue-700">Pengelolaan</a>
+                <a href="{{ route('admin.ekstrakurikuler.index') }}" class="hover:text-blue-700">Ekstrakurikuler</a>
+                <a href="{{ route('admin.statistics') }}" class="hover:text-blue-700">Statistik</a>
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                    @csrf
+                    <button type="submit" class="text-red-600 hover:text-red-800 font-medium">
+                        Logout
+                    </button>
+                </form>
             </nav>
         </div>
     </header>

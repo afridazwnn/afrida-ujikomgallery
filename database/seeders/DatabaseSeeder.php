@@ -27,5 +27,11 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@example.com',
             'is_admin' => true,
         ]);
+
+        $this->call([
+            KategoriSeeder::class,
+            PostSeeder::class,
+            EkstrakurikulerSeeder::class,
+        ]);
     }
 }

@@ -91,151 +91,306 @@
                 <div id="content-berita" class="tab-content active">
                     <!-- View All News Button -->
                     <div class="text-center mb-8">
-                        <a href="#" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
+                        <a href="{{ route('gallery') }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
                             Lihat Semua Berita →
                         </a>
                     </div>
                     
-                    <!-- Featured News Article -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                        <div class="aspect-[4/3] bg-gradient-to-br from-blue-100 to-green-100 rounded-2xl"></div>
-                        <div>
-                            <h3 class="text-2xl font-bold text-gray-900 mb-4">
-                                Siswa dan Siswi SMKN 4 Bogor berhasil meraih juara 1 Volly tingkat Provinsi
-                            </h3>
-                            <p class="text-gray-700 leading-relaxed">
-                                Bank Jatim masih di posisi kedua dengan 8 poin berkat tiga kemenangan dan sekali kalah. 
-                                Tim asuhan Eko Waluyo ini masih menunggu hasil laga TNI AL melawan Kharisma Premium untuk 
-                                kepastian lolos ke final four. Jika Kharisma yang menang.
-                            </p>
+                    @if($beritaPosts->count() > 0)
+                        @foreach($beritaPosts as $index => $post)
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center {{ $index > 0 ? 'mt-8' : '' }}">
+                                <div class="aspect-[4/3] rounded-2xl overflow-hidden">
+                                    @if($post->galery->count() > 0 && $post->galery->first()->foto->count() > 0)
+                                        <img src="{{ asset('storage/posts/' . $post->galery->first()->foto->first()->file) }}" 
+                                             alt="{{ $post->judul }}" 
+                                             class="w-full h-full object-cover">
+                                    @else
+                                        <div class="w-full h-full bg-gradient-to-br from-blue-100 to-green-100 flex items-center justify-center">
+                                            <span class="text-gray-500 text-lg">Tidak ada foto</span>
+                                        </div>
+                                    @endif
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                                        {{ $post->judul }}
+                                    </h3>
+                                    <p class="text-gray-700 leading-relaxed">
+                                        {{ Str::limit($post->isi, 200) }}
+                                    </p>
+                                    <div class="mt-4 text-sm text-gray-500">
+                                        {{ $post->created_at ? $post->created_at->format('d M Y') : '' }}
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    @else
+                        <div class="text-center py-12">
+                            <div class="aspect-[4/3] bg-gradient-to-br from-blue-100 to-green-100 rounded-2xl flex items-center justify-center">
+                                <div class="text-center">
+                                    <p class="text-gray-500 text-lg mb-2">Belum ada berita</p>
+                                    <p class="text-gray-400 text-sm">Silakan tambahkan berita melalui admin panel</p>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    @endif
                 </div>
 
                 <!-- Kejuaraan Content -->
                 <div id="content-kejuaraan" class="tab-content hidden">
                     <div class="text-center mb-8">
-                        <a href="#" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
+                        <a href="{{ route('gallery', ['category' => 'Kejuaraan']) }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
                             Lihat Semua Kejuaraan →
                         </a>
                     </div>
                     
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                        <div class="aspect-[4/3] bg-gradient-to-br from-yellow-100 to-orange-100 rounded-2xl"></div>
-                        <div>
-                            <h3 class="text-2xl font-bold text-gray-900 mb-4">
-                                Tim Basket Putri SMKN 4 Bogor Juara 1 Tingkat Kabupaten
-                            </h3>
-                            <p class="text-gray-700 leading-relaxed">
-                                Prestasi membanggakan diraih oleh tim basket putri SMKN 4 Bogor yang berhasil meraih juara 1 
-                                dalam kompetisi basket tingkat kabupaten. Kemenangan ini menunjukkan dedikasi dan kerja keras 
-                                para atlet dalam berlatih dan berkompetisi.
-                            </p>
+                    @if($kejuaraanPosts->count() > 0)
+                        @foreach($kejuaraanPosts as $index => $post)
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center {{ $index > 0 ? 'mt-8' : '' }}">
+                                <div class="aspect-[4/3] rounded-2xl overflow-hidden">
+                                    @if($post->galery->count() > 0 && $post->galery->first()->foto->count() > 0)
+                                        <img src="{{ asset('storage/posts/' . $post->galery->first()->foto->first()->file) }}" 
+                                             alt="{{ $post->judul }}" 
+                                             class="w-full h-full object-cover">
+                                    @else
+                                        <div class="w-full h-full bg-gradient-to-br from-yellow-100 to-orange-100 flex items-center justify-center">
+                                            <span class="text-gray-500 text-lg">Tidak ada foto</span>
+                                        </div>
+                                    @endif
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                                        {{ $post->judul }}
+                                    </h3>
+                                    <p class="text-gray-700 leading-relaxed">
+                                        {{ Str::limit($post->isi, 200) }}
+                                    </p>
+                                    <div class="mt-4 text-sm text-gray-500">
+                                        {{ $post->created_at ? $post->created_at->format('d M Y') : '' }}
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    @else
+                        <div class="text-center py-12">
+                            <div class="aspect-[4/3] bg-gradient-to-br from-yellow-100 to-orange-100 rounded-2xl flex items-center justify-center">
+                                <div class="text-center">
+                                    <p class="text-gray-500 text-lg mb-2">Belum ada kejuaraan</p>
+                                    <p class="text-gray-400 text-sm">Silakan tambahkan kejuaraan melalui admin panel</p>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    @endif
                 </div>
 
                 <!-- Eskul Content -->
                 <div id="content-eskul" class="tab-content hidden">
                     <div class="text-center mb-8">
-                        <a href="#" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
+                        <a href="{{ route('gallery', ['category' => 'Ekstrakurikuler']) }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
                             Lihat Semua Ekstrakurikuler →
                         </a>
                     </div>
                     
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                        <div class="aspect-[4/3] bg-gradient-to-br from-green-100 to-blue-100 rounded-2xl"></div>
-                        <div>
-                            <h3 class="text-2xl font-bold text-gray-900 mb-4">
-                                Ekstrakurikuler Futsal SMKN 4 Bogor Raih Prestasi Gemilang
-                            </h3>
-                            <p class="text-gray-700 leading-relaxed">
-                                Ekstrakurikuler futsal SMKN 4 Bogor terus menunjukkan prestasi yang membanggakan. 
-                                Tim futsal sekolah berhasil meraih berbagai penghargaan dalam berbagai kompetisi 
-                                tingkat regional dan nasional.
-                            </p>
+                    @if($eskulPosts->count() > 0)
+                        @foreach($eskulPosts as $index => $post)
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center {{ $index > 0 ? 'mt-8' : '' }}">
+                                <div class="aspect-[4/3] rounded-2xl overflow-hidden">
+                                    @if($post->galery->count() > 0 && $post->galery->first()->foto->count() > 0)
+                                        <img src="{{ asset('storage/posts/' . $post->galery->first()->foto->first()->file) }}" 
+                                             alt="{{ $post->judul }}" 
+                                             class="w-full h-full object-cover">
+                                    @else
+                                        <div class="w-full h-full bg-gradient-to-br from-green-100 to-blue-100 flex items-center justify-center">
+                                            <span class="text-gray-500 text-lg">Tidak ada foto</span>
+                                        </div>
+                                    @endif
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                                        {{ $post->judul }}
+                                    </h3>
+                                    <p class="text-gray-700 leading-relaxed">
+                                        {{ Str::limit($post->isi, 200) }}
+                                    </p>
+                                    <div class="mt-4 text-sm text-gray-500">
+                                        {{ $post->created_at ? $post->created_at->format('d M Y') : '' }}
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    @else
+                        <div class="text-center py-12">
+                            <div class="aspect-[4/3] bg-gradient-to-br from-green-100 to-blue-100 rounded-2xl flex items-center justify-center">
+                                <div class="text-center">
+                                    <p class="text-gray-500 text-lg mb-2">Belum ada ekstrakurikuler</p>
+                                    <p class="text-gray-400 text-sm">Silakan tambahkan ekstrakurikuler melalui admin panel</p>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    @endif
                 </div>
 
                 <!-- Agenda Content -->
                 <div id="content-agenda" class="tab-content hidden">
                     <div class="text-center mb-8">
-                        <a href="#" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
+                        <a href="{{ route('gallery', ['category' => 'Agenda']) }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
                             Lihat Semua Agenda →
                         </a>
                     </div>
                     
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                        <div class="aspect-[4/3] bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl"></div>
-                        <div>
-                            <h3 class="text-2xl font-bold text-gray-900 mb-4">
-                                Agenda Rantang Berbagi SMKN 4 Bogor
-                            </h3>
-                            <p class="text-gray-700 leading-relaxed">
-                                Program Rantang Berbagi merupakan agenda rutin SMKN 4 Bogor yang bertujuan untuk 
-                                membantu sesama dan menumbuhkan rasa kepedulian sosial di kalangan siswa. 
-                                Kegiatan ini diadakan setiap bulan dengan melibatkan seluruh warga sekolah.
-                            </p>
+                    @if($agendaPosts->count() > 0)
+                        @foreach($agendaPosts as $index => $post)
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center {{ $index > 0 ? 'mt-8' : '' }}">
+                                <div class="aspect-[4/3] rounded-2xl overflow-hidden">
+                                    @if($post->galery->count() > 0 && $post->galery->first()->foto->count() > 0)
+                                        <img src="{{ asset('storage/posts/' . $post->galery->first()->foto->first()->file) }}" 
+                                             alt="{{ $post->judul }}" 
+                                             class="w-full h-full object-cover">
+                                    @else
+                                        <div class="w-full h-full bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center">
+                                            <span class="text-gray-500 text-lg">Tidak ada foto</span>
+                                        </div>
+                                    @endif
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                                        {{ $post->judul }}
+                                    </h3>
+                                    <p class="text-gray-700 leading-relaxed">
+                                        {{ Str::limit($post->isi, 200) }}
+                                    </p>
+                                    <div class="mt-4 text-sm text-gray-500">
+                                        {{ $post->created_at ? $post->created_at->format('d M Y') : '' }}
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    @else
+                        <div class="text-center py-12">
+                            <div class="aspect-[4/3] bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl flex items-center justify-center">
+                                <div class="text-center">
+                                    <p class="text-gray-500 text-lg mb-2">Belum ada agenda</p>
+                                    <p class="text-gray-400 text-sm">Silakan tambahkan agenda melalui admin panel</p>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    @endif
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Kejuaraan Section - Exact match to mockup -->
+    <!-- Kejuaraan Section - Dynamic content from database -->
     <section class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-6">
             <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">KEJUARAAN</h2>
             
-            <!-- Carousel Container -->
-            <div class="relative overflow-hidden">
-                <!-- Navigation Arrows -->
-                <button id="prevBtn" class="absolute left-0 top-1/2 transform -translate-y-1/2 z-10 bg-white shadow-lg rounded-full p-3 hover:bg-gray-50 transition-colors">
-                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                    </svg>
-                </button>
-                <button id="nextBtn" class="absolute right-0 top-1/2 transform -translate-y-1/2 z-10 bg-white shadow-lg rounded-full p-3 hover:bg-gray-50 transition-colors">
-                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </button>
-                
-                <!-- Carousel Track -->
-                <div id="carouselTrack" class="flex transition-transform duration-300 ease-in-out">
-                    <!-- Card 1 -->
-                    <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+            @if($kejuaraanPosts->count() > 0)
+                <div class="flex items-center">
+                    <!-- Left Button -->
+                    <button id="prevBtn" class="flex-shrink-0 mr-4 bg-white shadow-lg rounded-full p-3 hover:bg-gray-50 transition-colors border border-gray-200 z-10">
+                        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Carousel Container -->
+                    <div class="flex-1 overflow-hidden">
+                        <div id="carouselTrack" class="flex transition-transform duration-300 ease-in-out">
+                        @foreach($kejuaraanPosts as $index => $post)
+                            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+                                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                                    <!-- Image Container -->
+                                    <div class="aspect-[4/3] relative overflow-hidden">
+                                        @if($post->galery->count() > 0 && $post->galery->first()->foto->count() > 0)
+                                            <img src="{{ asset('storage/posts/' . $post->galery->first()->foto->first()->file) }}" 
+                                                 alt="{{ $post->judul }}" 
+                                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                        @else
+                                            <div class="w-full h-full bg-gradient-to-br 
+                                                @if($index % 5 == 0) from-blue-100 to-blue-200
+                                                @elseif($index % 5 == 1) from-green-100 to-green-200
+                                                @elseif($index % 5 == 2) from-indigo-100 to-indigo-200
+                                                @elseif($index % 5 == 3) from-purple-100 to-purple-200
+                                                @else from-pink-100 to-pink-200
+                                                @endif
+                                                flex items-center justify-center">
+                                                <div class="w-16 h-16 bg-white/30 rounded-full flex items-center justify-center">
+                                                    <span class="text-2xl">🏆</span>
+                                                </div>
+                                            </div>
+                                        @endif
+                                    </div>
+                                    
+                                    <!-- Content Container -->
+                                    <div class="p-6">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                                🏆 Kejuaraan
+                                            </span>
+                                            <span class="text-gray-500 text-xs">
+                                                {{ $post->created_at ? $post->created_at->format('d M Y') : '' }}
+                                            </span>
+                                        </div>
+                                        
+                                        <h3 class="font-bold text-lg text-gray-900 mb-3 line-clamp-2 leading-tight">
+                                            {{ $post->judul }}
+                                        </h3>
+                                        
+                                        <p class="text-gray-600 text-sm line-clamp-3 leading-relaxed mb-4">
+                                            {{ Str::limit($post->isi, 120) }}
+                                        </p>
+                                        
+                                        <div class="flex items-center justify-between">
+                                            <a href="#berita" onclick="showKejuaraanTab()" class="text-blue-600 hover:text-blue-800 font-medium text-sm transition-colors">
+                                                Baca Selengkapnya →
+                                            </a>
+                                            <div class="flex items-center text-gray-400 text-xs">
+                                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                                    <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                                </svg>
+                                                Lihat Detail
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                        </div>
+                    </div>
+                    
+                    <!-- Right Button -->
+                    <button id="nextBtn" class="flex-shrink-0 ml-4 bg-white shadow-lg rounded-full p-3 hover:bg-gray-50 transition-colors border border-gray-200 z-10">
+                        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            @else
+                <!-- Empty State -->
+                <div class="text-center py-12">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Placeholder Card 1 -->
                         <div class="aspect-[4/3] bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl flex items-end p-6">
-                            <p class="text-gray-800 font-medium">Tim Volly putra lolos ke Tingkat Provinsi</p>
+                            <p class="text-gray-800 font-medium">Belum ada data kejuaraan</p>
                         </div>
-                    </div>
-                    <!-- Card 2 -->
-                    <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+                        <!-- Placeholder Card 2 -->
                         <div class="aspect-[4/3] bg-gradient-to-br from-green-100 to-green-200 rounded-2xl flex items-end p-6">
-                            <p class="text-gray-800 font-medium">Tim Basket putri juara 1 tingkat Kabupaten</p>
+                            <p class="text-gray-800 font-medium">Silakan tambahkan melalui admin panel</p>
                         </div>
-                    </div>
-                    <!-- Card 3 -->
-                    <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+                        <!-- Placeholder Card 3 -->
                         <div class="aspect-[4/3] bg-gradient-to-br from-indigo-100 to-indigo-200 rounded-2xl flex items-end p-6">
-                            <p class="text-gray-800 font-medium">Tim Futsal putra juara 2 tingkat Provinsi</p>
+                            <p class="text-gray-800 font-medium">Kategori: Kejuaraan</p>
                         </div>
                     </div>
-                    <!-- Card 4 -->
-                    <div class="w-full md:w-1/3 flex-shrink-0 px-3">
-                        <div class="aspect-[4/3] bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl flex items-end p-6">
-                            <p class="text-gray-800 font-medium">Tim Badminton putra juara 3 tingkat Nasional</p>
-                        </div>
                 </div>
-                    <!-- Card 5 -->
-                    <div class="w-full md:w-1/3 flex-shrink-0 px-3">
-                        <div class="aspect-[4/3] bg-gradient-to-br from-pink-100 to-pink-200 rounded-2xl flex items-end p-6">
-                            <p class="text-gray-800 font-medium">Tim Tenis meja putri juara 1 tingkat Kabupaten</p>
-                </div>
-                </div>
-            </div>
+            @endif
+            
+            <!-- View All Button -->
+            <div class="text-center mt-8">
+                <a href="{{ route('gallery', ['category' => 'Kejuaraan']) }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
+                    Lihat Semua Kejuaraan →
+                </a>
             </div>
         </div>
     </section>
@@ -245,76 +400,76 @@
         <div class="max-w-7xl mx-auto px-6">
             <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">EKSTRAKULIKULER</h2>
             
-            <!-- Extracurricular Cards Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- PMR Card -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-                    <div class="aspect-square bg-gradient-to-br from-red-100 to-red-200 relative">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center">
-                                <span class="text-white text-2xl">+</span>
-                            </div>
+            @if($ekstrakurikulers->count() > 0)
+                <div class="flex items-center">
+                    <!-- Left Button -->
+                    <button id="prevBtnEkskul" class="flex-shrink-0 mr-4 bg-white shadow-lg rounded-full p-3 hover:bg-gray-50 transition-colors border border-gray-200 z-10">
+                        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Carousel Container -->
+                    <div class="flex-1 overflow-hidden">
+                        <div id="carouselTrackEkskul" class="flex transition-transform duration-300 ease-in-out">
+                            @foreach($ekstrakurikulers as $ekstrakurikuler)
+                                <div class="w-1/2 md:w-1/3 lg:w-1/5 flex-shrink-0 px-2">
+                                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                                        <div class="aspect-square relative">
+                                            @if($ekstrakurikuler->foto)
+                                                <img src="{{ asset('storage/ekstrakurikuler/' . $ekstrakurikuler->foto) }}" 
+                                                     alt="{{ $ekstrakurikuler->nama }}" 
+                                                     class="w-full h-full object-cover">
+                                            @else
+                                                <div class="w-full h-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+                                                    <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
+                                                        <span class="text-white text-lg">⚽</span>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        </div>
+                                        <div class="p-4">
+                                            <h3 class="text-lg font-bold text-gray-900 mb-1">{{ $ekstrakurikuler->nama }}</h3>
+                                            <p class="text-gray-600 text-xs mb-3">{{ Str::limit($ekstrakurikuler->deskripsi, 60) }}</p>
+                                            @if($ekstrakurikuler->pembina)
+                                                <p class="text-gray-500 text-xs mb-1">Pembina: {{ $ekstrakurikuler->pembina }}</p>
+                                            @endif
+                                            @if($ekstrakurikuler->hari_kegiatan)
+                                                <p class="text-gray-500 text-xs mb-3">{{ $ekstrakurikuler->hari_kegiatan }} 
+                                                    @if($ekstrakurikuler->jam_mulai)
+                                                        {{ $ekstrakurikuler->jam_mulai }}
+                                                        @if($ekstrakurikuler->jam_selesai)
+                                                            - {{ $ekstrakurikuler->jam_selesai }}
+                                                        @endif
+                                                    @endif
+                                                </p>
+                                            @endif
+                                            <a href="#" class="text-blue-600 hover:text-blue-800 font-medium text-xs">Read More →</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
                         </div>
                     </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-gray-900 mb-2">Palang Merah Remaja</h3>
-                        <p class="text-gray-600 text-sm mb-4">Organisasi kepemudaan yang bergerak di bidang kesehatan dan kemanusiaan.</p>
-                        <a href="#" class="text-blue-600 hover:text-blue-800 font-medium text-sm">Read More →</a>
-                    </div>
+                    
+                    <!-- Right Button -->
+                    <button id="nextBtnEkskul" class="flex-shrink-0 ml-4 bg-white shadow-lg rounded-full p-3 hover:bg-gray-50 transition-colors border border-gray-200 z-10">
+                        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
                 </div>
-                
-                <!-- Paskibraka Card -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-                    <div class="aspect-square bg-gradient-to-br from-yellow-100 to-yellow-200 relative">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center">
-                                <span class="text-white text-2xl">⭐</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-gray-900 mb-2">Paskibraka</h3>
-                        <p class="text-gray-600 text-sm mb-4">Pasukan pengibar bendera yang melatih kedisiplinan dan nasionalisme.</p>
-                        <a href="#" class="text-blue-600 hover:text-blue-800 font-medium text-sm">Read More →</a>
-                    </div>
+            @else
+                <!-- Empty State -->
+                <div class="text-center py-12">
+                    <div class="text-gray-500 text-lg mb-2">Belum ada ekstrakurikuler</div>
+                    <div class="text-gray-400 text-sm">Silakan tambahkan ekstrakurikuler melalui admin panel</div>
                 </div>
-                
-                <!-- Pramuka Card -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-                    <div class="aspect-square bg-gradient-to-br from-green-100 to-green-200 relative">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center">
-                                <span class="text-white text-2xl">+</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-gray-900 mb-2">Pramuka</h3>
-                        <p class="text-gray-600 text-sm mb-4">Gerakan kepanduan yang mengembangkan karakter dan keterampilan hidup.</p>
-                        <a href="#" class="text-blue-600 hover:text-blue-800 font-medium text-sm">Read More →</a>
-                    </div>
-                </div>
-                
-                <!-- Futsal Card -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-                    <div class="aspect-square bg-gradient-to-br from-blue-100 to-blue-200 relative">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center">
-                                <span class="text-white text-2xl">⚽</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-gray-900 mb-2">Futsal</h3>
-                        <p class="text-gray-600 text-sm mb-4">Olahraga sepak bola dalam ruangan yang mengembangkan teamwork dan skill.</p>
-                        <a href="#" class="text-blue-600 hover:text-blue-800 font-medium text-sm">Read More →</a>
-                    </div>
-                </div>
-            </div>
+            @endif
             
             <!-- View All Button -->
             <div class="text-center mt-8">
-                <a href="#" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
+                <a href="{{ route('gallery', ['category' => 'Ekstrakurikuler']) }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
                     Lihat Semua Ekstrakulikuler →
                 </a>
             </div>
@@ -467,6 +622,258 @@
         </div>
     </section>
 
+    <!-- Alumni Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-4">TESTIMONI ALUMNI</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Dengarkan pengalaman dan kesuksesan para alumni SMKN 4 Bogor yang telah berkarya di berbagai bidang
+            </p>
+            
+            <!-- Testimonials Carousel -->
+            <div class="relative">
+                <div class="testimonials-track flex gap-6 animate-scroll">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card bg-gray-50 rounded-xl p-6 min-w-[300px] flex-shrink-0">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white font-semibold text-sm">AS</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Ahmad Syahrul</h4>
+                                <p class="text-xs text-gray-600">Alumni 2019 - Software Engineer</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic leading-relaxed">
+                            "SMKN 4 Bogor memberikan fondasi kuat dalam teknologi. Sekarang bekerja sebagai Software Engineer di perusahaan multinasional."
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card bg-gray-50 rounded-xl p-6 min-w-[300px] flex-shrink-0">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white font-semibold text-sm">SP</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Sari Permata</h4>
+                                <p class="text-xs text-gray-600">Alumni 2020 - UI/UX Designer</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic leading-relaxed">
+                            "Pengalaman di SMKN 4 Bogor mengajarkan tidak hanya skill teknis, tapi juga soft skill yang berguna dalam dunia kerja."
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card bg-gray-50 rounded-xl p-6 min-w-[300px] flex-shrink-0">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white font-semibold text-sm">RH</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Rizki Hidayat</h4>
+                                <p class="text-xs text-gray-600">Alumni 2018 - Digital Marketing</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic leading-relaxed">
+                            "Guru-guru sangat mendukung dan memotivasi. Mereka membantu menemukan passion di bidang digital marketing."
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="testimonial-card bg-gray-50 rounded-xl p-6 min-w-[300px] flex-shrink-0">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white font-semibold text-sm">DF</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Dedi Firmansyah</h4>
+                                <p class="text-xs text-gray-600">Alumni 2019 - Automotive Tech</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic leading-relaxed">
+                            "Fasilitas praktek yang lengkap mempersiapkan dengan baik untuk terjun ke industri otomotif."
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 5 -->
+                    <div class="testimonial-card bg-gray-50 rounded-xl p-6 min-w-[300px] flex-shrink-0">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white font-semibold text-sm">LM</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Lisa Maharani</h4>
+                                <p class="text-xs text-gray-600">Alumni 2020 - Entrepreneur</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic leading-relaxed">
+                            "Program magang membuka peluang karir luar biasa. Sekarang memiliki bisnis kuliner sendiri."
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 6 -->
+                    <div class="testimonial-card bg-gray-50 rounded-xl p-6 min-w-[300px] flex-shrink-0">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-indigo-400 to-indigo-600 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white font-semibold text-sm">BP</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Bayu Pratama</h4>
+                                <p class="text-xs text-gray-600">Alumni 2021 - Product Manager</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic leading-relaxed">
+                            "Ekstrakurikuler robotika menumbuhkan minat di bidang teknologi. Sekarang bekerja di startup teknologi."
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 7 -->
+                    <div class="testimonial-card bg-gray-50 rounded-xl p-6 min-w-[300px] flex-shrink-0">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-red-400 to-red-600 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white font-semibold text-sm">AN</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Andi Nugraha</h4>
+                                <p class="text-xs text-gray-600">Alumni 2020 - Data Analyst</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic leading-relaxed">
+                            "Pembelajaran matematika dan statistik di SMKN 4 Bogor sangat membantu karir saya sebagai Data Analyst."
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 8 -->
+                    <div class="testimonial-card bg-gray-50 rounded-xl p-6 min-w-[300px] flex-shrink-0">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-teal-400 to-teal-600 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white font-semibold text-sm">MW</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Maya Wulandari</h4>
+                                <p class="text-xs text-gray-600">Alumni 2019 - Graphic Designer</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic leading-relaxed">
+                            "Kelas desain grafis membuka mata saya tentang dunia kreatif. Sekarang bekerja di agensi advertising ternama."
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 9 -->
+                    <div class="testimonial-card bg-gray-50 rounded-xl p-6 min-w-[300px] flex-shrink-0">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white font-semibold text-sm">FH</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Fajar Hakim</h4>
+                                <p class="text-xs text-gray-600">Alumni 2018 - Network Engineer</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic leading-relaxed">
+                            "Lab jaringan komputer yang lengkap mempersiapkan saya menjadi Network Engineer yang handal di perusahaan telekomunikasi."
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 10 -->
+                    <div class="testimonial-card bg-gray-50 rounded-xl p-6 min-w-[300px] flex-shrink-0">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white font-semibold text-sm">NS</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Nita Sari</h4>
+                                <p class="text-xs text-gray-600">Alumni 2021 - Content Creator</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic leading-relaxed">
+                            "Ekstrakurikuler broadcasting mengasah kemampuan komunikasi. Sekarang sukses sebagai content creator dengan jutaan followers."
+                        </p>
+                    </div>
+
+                    <!-- Duplicate testimonials for seamless loop -->
+                    <!-- Testimonial 1 (duplicate) -->
+                    <div class="testimonial-card bg-gray-50 rounded-xl p-6 min-w-[300px] flex-shrink-0">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white font-semibold text-sm">AS</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Ahmad Syahrul</h4>
+                                <p class="text-xs text-gray-600">Alumni 2019 - Software Engineer</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic leading-relaxed">
+                            "SMKN 4 Bogor memberikan fondasi kuat dalam teknologi. Sekarang bekerja sebagai Software Engineer di perusahaan multinasional."
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 2 (duplicate) -->
+                    <div class="testimonial-card bg-gray-50 rounded-xl p-6 min-w-[300px] flex-shrink-0">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white font-semibold text-sm">SP</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Sari Permata</h4>
+                                <p class="text-xs text-gray-600">Alumni 2020 - UI/UX Designer</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic leading-relaxed">
+                            "Pengalaman di SMKN 4 Bogor mengajarkan tidak hanya skill teknis, tapi juga soft skill yang berguna dalam dunia kerja."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="text-center mt-12">
+                <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white">
+                    <h3 class="text-2xl font-bold mb-4">Bergabunglah dengan Keluarga Besar SMKN 4 Bogor</h3>
+                    <p class="text-blue-100 mb-6 max-w-2xl mx-auto">
+                        Jadilah bagian dari alumni sukses yang telah membuktikan kualitas pendidikan di SMKN 4 Bogor
+                    </p>
+                    <a href="#kontak" class="inline-flex items-center bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                        Daftar Sekarang
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        .animate-scroll {
+            animation: scroll 30s linear infinite;
+        }
+        
+        .testimonials-track:hover {
+            animation-play-state: paused;
+        }
+        
+        .testimonial-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+
     <!-- Contact Section - Exact match to mockup -->
     <section id="kontak" class="py-16 bg-gray-50">
         <div class="max-w-7xl mx-auto px-6">
@@ -606,54 +1013,83 @@
     <!-- Carousel JavaScript -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const track = document.getElementById('carouselTrack');
-            const prevBtn = document.getElementById('prevBtn');
-            const nextBtn = document.getElementById('nextBtn');
-            const cards = track.children;
-            const cardWidth = cards[0].offsetWidth;
-            const visibleCards = window.innerWidth >= 768 ? 3 : 1;
-            let currentIndex = 0;
-            const maxIndex = Math.max(0, cards.length - visibleCards);
-
-            function updateCarousel() {
-                const translateX = -currentIndex * (cardWidth + 24); // 24px for gap
-                track.style.transform = `translateX(${translateX}px)`;
-                
-                // Update button states
-                prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
-                nextBtn.style.opacity = currentIndex >= maxIndex ? '0.5' : '1';
-                prevBtn.disabled = currentIndex === 0;
-                nextBtn.disabled = currentIndex >= maxIndex;
-            }
-
-            prevBtn.addEventListener('click', function() {
-                if (currentIndex > 0) {
-                    currentIndex--;
-                    updateCarousel();
-                }
-            });
-
-            nextBtn.addEventListener('click', function() {
-                if (currentIndex < maxIndex) {
-                    currentIndex++;
-                    updateCarousel();
-                }
-            });
-
-            // Handle window resize
-            window.addEventListener('resize', function() {
-                const newVisibleCards = window.innerWidth >= 768 ? 3 : 1;
-                const newMaxIndex = Math.max(0, cards.length - newVisibleCards);
-                
-                if (currentIndex > newMaxIndex) {
-                    currentIndex = newMaxIndex;
-                }
-                
-                updateCarousel();
-            });
-
-            // Initialize carousel
-            updateCarousel();
+            // Simple carousel for Kejuaraan
+            setupSimpleCarousel('carouselTrack', 'prevBtn', 'nextBtn');
+            
+            // Simple carousel for Ekstrakurikuler  
+            setupSimpleCarousel('carouselTrackEkskul', 'prevBtnEkskul', 'nextBtnEkskul');
         });
+
+        function setupSimpleCarousel(trackId, prevBtnId, nextBtnId) {
+            const track = document.getElementById(trackId);
+            const prevBtn = document.getElementById(prevBtnId);
+            const nextBtn = document.getElementById(nextBtnId);
+            
+            if (!track || !prevBtn || !nextBtn) {
+                console.log('Elements not found:', trackId, prevBtnId, nextBtnId);
+                return;
+            }
+            
+            let currentPosition = 0;
+            const cardWidth = track.children[0] ? track.children[0].offsetWidth + 16 : 300; // card width + gap
+            
+            function updateButtons() {
+                const maxScroll = track.scrollWidth - track.parentElement.offsetWidth;
+                prevBtn.style.opacity = currentPosition <= 0 ? '0.5' : '1';
+                nextBtn.style.opacity = currentPosition >= maxScroll ? '0.5' : '1';
+                prevBtn.disabled = currentPosition <= 0;
+                nextBtn.disabled = currentPosition >= maxScroll;
+            }
+            
+            function moveCarousel() {
+                track.style.transform = `translateX(-${currentPosition}px)`;
+                updateButtons();
+            }
+            
+            prevBtn.onclick = function() {
+                currentPosition = Math.max(0, currentPosition - cardWidth);
+                moveCarousel();
+                console.log('Prev clicked, position:', currentPosition);
+            };
+            
+            nextBtn.onclick = function() {
+                const maxScroll = track.scrollWidth - track.parentElement.offsetWidth;
+                currentPosition = Math.min(maxScroll, currentPosition + cardWidth);
+                moveCarousel();
+                console.log('Next clicked, position:', currentPosition);
+            };
+            
+            // Initialize
+            setTimeout(() => {
+                updateButtons();
+                console.log(`${trackId} setup complete. Cards:`, track.children.length);
+            }, 100);
+        }
+
+
+        // Function to show kejuaraan tab
+        function showKejuaraanTab() {
+            // Switch to kejuaraan tab
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-blue-600', 'bg-blue-50', 'border-b-2', 'border-blue-600');
+                btn.classList.add('text-gray-600');
+            });
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('active');
+            });
+            
+            const kejuaraanBtn = document.getElementById('tab-kejuaraan');
+            const kejuaraanContent = document.getElementById('content-kejuaraan');
+            
+            if (kejuaraanBtn && kejuaraanContent) {
+                kejuaraanBtn.classList.add('text-blue-600', 'bg-blue-50', 'border-b-2', 'border-blue-600');
+                kejuaraanBtn.classList.remove('text-gray-600');
+                
+                kejuaraanContent.classList.remove('hidden');
+                kejuaraanContent.classList.add('active');
+            }
+        }
     </script>
 @endsection
